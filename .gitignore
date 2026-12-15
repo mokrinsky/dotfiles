@@ -1,0 +1,14 @@
+# funny macos thing
+.DS_Store
+
+# Ignore nixos build outputs
+result*
+.direnv/
+
+# I can't keep my tree clean so I'll leave these here till I'm done
+old
+*.bak
+*_bak
+
+# Ignore pre-commit config
+.pre-commit-config.yaml

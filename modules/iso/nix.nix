@@ -1,0 +1,50 @@
+{ pkgs, ... }:
+{
+  modules.cache.enable = true;
+
+  nix = {
+    # setting nix to be our preferred fork
+    package = pkgs.lixPackageSets.lix_2_95.lix;
+
+    # we can disable channels since we can just use the flake
+    channel.enable = false;
+
+    settings = {
+      # these are the bare minimum settings required to get my nixos config working
+      experimental-features = [
+        "flakes"
+        "nix-command"
+      ];
+
+      # more logging is nice when doing installs, we want to know if something goes wrong
+      log-lines = 50;
+
+      # A unimportant warning in this case
+      warn-dirty = false;
+
+      # Its nice to have more http downloads when setting up
+      http-connections = 50;
+
+      # We can ignore the flake registry since we won't be using it
+      # this is because we already have all the programs we need in the ISO
+      flake-registry = "";
+
+      # we don't need this nor do we want it
+      accept-flake-config = false;
+
+      # this is not important when your in a ISO
+      auto-optimise-store = false;
+
+      # fetch from a cache if we can
+      substituters = [
+        "https://nix-community.cachix.org" # nix-community cache
+        "https://cache.mokrinsky.com/cache"
+      ];
+
+      trusted-public-keys = [
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        "cache:ZBGAR2HtbyA18w3FPfXx6iV/M4mjvUBVys9hRlVlxrU="
+      ];
+    };
+  };
+}

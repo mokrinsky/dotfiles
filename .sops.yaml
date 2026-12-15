@@ -1,0 +1,47 @@
+keys:
+  - &yumigpg EA54E892D96C779E1FA64E0A73CC011921471A15
+  - &ru age1c3j9sk2j9j665zwep953t7ne2cqlc3tm6re2g0mayr3nywajq4xsr2cwdr
+  - &hanekawa age1akf748qfgunt9nyl3rk23g665h6ffp834gafz9zm3l0n6hz9hcqqcjpgy4
+  - &nadeko age1jm5vvtdnjp2jx8qaemkp275dw4p3vr43gsrecpqhn9cg9wr0cg9qxmmlf3
+  - &araragi age16q9f9wvwjsq6cfdqu0gtxzdudu9c0w53069tle7l8sjyyck20gksscdln2
+creation_rules:
+  # pre-generated SSH host keys for nixos-anywhere (just host-key), readable only by me
+  - path_regex: secrets/bootstrap/.*
+    key_groups:
+      - pgp:
+          - *yumigpg
+  - path_regex: secrets/users/yumi.yaml
+    key_groups:
+      - pgp:
+          - *yumigpg
+        age:
+          - *ru
+          - *hanekawa
+  - path_regex: secrets/users/nikolay.mokrinsky.yaml
+    key_groups:
+      - pgp:
+          - *yumigpg
+  - path_regex: secrets/systems/ru/*
+    key_groups:
+      - pgp:
+          - *yumigpg
+        age:
+          - *ru
+  - path_regex: secrets/systems/hanekawa/*
+    key_groups:
+      - pgp:
+          - *yumigpg
+        age:
+          - *hanekawa
+  - path_regex: secrets/systems/nadeko/*
+    key_groups:
+      - pgp:
+          - *yumigpg
+        age:
+          - *nadeko
+  - path_regex: secrets/systems/araragi/*
+    key_groups:
+      - pgp:
+          - *yumigpg
+        age:
+          - *araragi

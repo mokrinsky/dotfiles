@@ -1,0 +1,45 @@
+name: Validate Nix Flake
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "**.nix"
+      - "flake.lock"
+      - ".github/workflows/check.yml"
+      - ".github/actions/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  check-flake:
+    name: Check (${{ matrix.system }})
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            system: x86_64-linux
+          - os: macos-latest
+            system: aarch64-darwin
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Lix
+        uses: ./.github/actions/install-lix
+
+      - name: SSH agent for private inputs
+        uses: ./.github/actions/ssh-agent
+        with:
+          key: ${{ secrets.DICTIONARY_DEPLOY_KEY }}
+
+      - name: Check Flake
+        run: nix develop -c just check --show-trace

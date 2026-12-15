@@ -1,0 +1,114 @@
+# facts about every host, and the garden config that is plain data. every host
+# reads all of this, so no host has to evaluate another to learn about it.
+# anything that needs nix (inputs, config, lib, pkgs) stays in systems/<host>/default.nix
+#
+# `extends` merges an entry over a template from [templates] or over another
+# host, deeply, so an entry only gives what it changes. lists are replaced,
+# not appended. with a list of parents, later ones win
+
+
+# Linux Template
+[templates.linux.system]
+mainUser = "yumi"
+users = ["yumi"]
+boot = { loader = "grub", grub.efiSupport = false }
+security.auditd.enable = true
+networking.tailscale.enable = true
+
+[templates.linux.profiles]
+headless.enable = true
+server.enable = true
+
+[templates.linux.networking.networkmanager.profiles.ens3]
+connection = { id = "ens3", type = "ethernet", interface-name = "ens3", autoconnect = true }
+ipv4.method = "auto"
+
+# Darwin Template
+[templates.darwin]
+arch = "aarch64"
+class = "darwin"
+
+[templates.darwin.system]
+mainUser = "yumi"
+users = ["yumi"]
+
+[templates.darwin.profiles]
+laptop.enable = true
+graphical.enable = true
+workstation.enable = true
+networking.enable = true
+
+
+# Hosts
+[rc]
+extends = "darwin"
+hostname = "LM74LL7RK"
+system = { mainUser = "nikolay.mokrinsky", users = ["nikolay.mokrinsky"] }
+
+[hitagi]
+extends = "darwin"
+profiles.linux-builder.enable = true
+
+[hanekawa]
+extends = "linux"
+system.boot.grub.device = "/dev/vda"
+
+[hanekawa.services]
+consul.enable = true
+nginx.enable = true
+nomad = { enable = true, meta.nopg = true }
+openvpn = { enable = true, mode = "client" }
+patroni.enable = true
+rustfs = { enable = true, nginx.enable = true }
+squid.enable = true
+
+[hanekawa.services.firewalld]
+extraServices = ["postgresql"]
+extraPorts = [{ port = 8080, protocol = "tcp" }]
+
+[nadeko]
+extends = "linux"
+system.networking.xray.enable = true
+
+[nadeko.services]
+attic = { enable = true, nginx.enable = true }
+consul.enable = true
+nginx.enable = true
+nomad = { enable = true, meta.nopg = true }
+patroni.enable = true
+
+[nadeko.services.firewalld]
+extraServices = ["postgresql"]
+extraPorts = [{ port = 8080, protocol = "tcp" }]
+
+[ru]
+extends = "linux"
+system.boot.grub.device = "/dev/vda"
+
+[ru.services]
+openvpn = { enable = true, mode = "server" }
+wireguard.enable = true
+frr.enable = true
+
+# the address comes from the dictionary, so it's in systems/ru/default.nix
+[ru.networking.networkmanager.profiles.ens3.ipv4]
+method = "manual"
+gateway = "195.2.75.1"
+dns = "8.8.8.8"
+
+# placeholders, built as copies of ru
+[km1]
+extends = "ru"
+source = "ru"
+
+[km2]
+extends = "ru"
+source = "ru"
+
+[km3]
+extends = "ru"
+source = "ru"
+
+[iso]
+description = "An installer ISO of my NixOS configuration"
+class = "iso"

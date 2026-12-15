@@ -1,0 +1,13 @@
+{
+  imports = [
+    # keep-sorted start
+    ./console.nix # changes to the console
+    ./documentation.nix # nixos' provided documentation
+    ./fonts.nix # fonts
+    ./locale.nix # locale settings
+    ./packages.nix # core packages for nixos
+    ./paths.nix # paths
+    ./zram.nix # zram optimisation and enabling
+    # keep-sorted end
+  ];
+}
