@@ -76,6 +76,7 @@ consul.enable = true
 nginx.enable = true
 nomad = { enable = true, meta.nopg = true }
 patroni.enable = true
+tuwunel = { enable = true, nginx.enable = true }
 
 [nadeko.services.firewalld]
 extraServices = ["postgresql"]

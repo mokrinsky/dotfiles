@@ -16,6 +16,8 @@ This is my personal flake I use to configure my macOS laptops as well as a coupl
 
 Major part of this flake is not authored by myself and I'm not good in nix language in any way. And also I don't update it frequently, delays may take half a year (aka nixOS release cycle) and a bottle of whiskey to get over the changes, so if you like something in this flake - please make sure to check out [isabelroses](https://github.com/isabelroses), she's the author of original flake I used as a base for this one and she updates her nix configuration much more often and with a better code quality.
 
+This repo was started in late 2024, but was private. Late 2026 it got squashed and now I'm trying to make it a bit more organized.
+
 ## Shoutouts
 
 - [isabelroses](https://github.com/isabelroses), author of the original flake

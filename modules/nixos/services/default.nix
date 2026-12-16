@@ -9,6 +9,7 @@
     ./patroni.nix
     ./rustfs.nix
     ./squid.nix
+    ./tuwunel.nix
     # keep-sorted end
   ];
 }
