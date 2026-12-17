@@ -98,19 +98,6 @@ method = "manual"
 gateway = "195.2.75.1"
 dns = "8.8.8.8"
 
-# placeholders, built as copies of ru
-[km1]
-extends = "ru"
-source = "ru"
-
-[km2]
-extends = "ru"
-source = "ru"
-
-[km3]
-extends = "ru"
-source = "ru"
-
 [iso]
 description = "An installer ISO of my NixOS configuration"
 class = "iso"
