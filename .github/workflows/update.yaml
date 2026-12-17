@@ -1,0 +1,50 @@
+name: Bump Flake Inputs
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 6"
+
+permissions: {}
+
+jobs:
+  update-lockfile:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Install Lix
+        uses: ./.github/actions/install-lix
+
+      - name: SSH agent for private inputs
+        uses: ./.github/actions/ssh-agent
+        with:
+          key: ${{ secrets.DICTIONARY_DEPLOY_KEY }}
+
+      - name: Update Lockfile
+        id: pr
+        uses: DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3 # v29
+        with:
+          inputs: nixpkgs modules home-manager darwin dictionary
+          token: ${{ secrets.GH_UPDATE_TOKEN }}
+          commit-msg: "chore(flake.lock): weekly inputs update"
+          pr-title: "chore(flake.lock): weekly inputs update"
+          branch: update-flake-inputs
+          pr-body: |
+            ```
+            {{ env.GIT_COMMIT_MESSAGE }}
+            ```
+
+      - name: Wait for Checks & Merge
+        run: |
+          sleep 30
+          gh pr checks "$PR" --watch --fail-fast
+          gh pr merge --rebase --delete-branch "$PR"
+        env:
+          GH_TOKEN: ${{ secrets.GH_UPDATE_TOKEN }}
+          PR: ${{ steps.pr.outputs.pull-request-url }}
