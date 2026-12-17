@@ -73,6 +73,7 @@ system.networking.xray.enable = true
 [nadeko.services]
 attic = { enable = true, nginx.enable = true }
 consul.enable = true
+hookshot.enable = true
 nginx.enable = true
 nomad = { enable = true, meta.nopg = true }
 patroni.enable = true
