@@ -27,20 +27,32 @@ jobs:
           key: ${{ secrets.DICTIONARY_DEPLOY_KEY }}
 
       - name: Update Lockfile
+        id: update
+        run: |
+          nix flake update nixpkgs modules home-manager darwin dictionary 2>&1 | tee update.log
+          {
+            echo 'log<<EOF'
+            cat update.log
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+          rm update.log
+
+      - name: Create PR
         id: pr
-        uses: DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3 # v29
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
-          inputs: nixpkgs modules home-manager darwin dictionary
           token: ${{ secrets.GH_UPDATE_TOKEN }}
-          commit-msg: "chore(flake.lock): weekly inputs update"
-          pr-title: "chore(flake.lock): weekly inputs update"
           branch: update-flake-inputs
-          pr-body: |
+          add-paths: flake.lock
+          commit-message: "chore(flake.lock): weekly inputs update"
+          title: "chore(flake.lock): weekly inputs update"
+          body: |
             ```
-            {{ env.GIT_COMMIT_MESSAGE }}
+            ${{ steps.update.outputs.log }}
             ```
 
       - name: Wait for Checks & Merge
+        if: steps.pr.outputs.pull-request-url != ''
         run: |
           sleep 30
           gh pr checks "$PR" --watch --fail-fast
