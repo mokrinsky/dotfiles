@@ -244,11 +244,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797548331,
-        "narHash": "sha256-LHXTxG4wlTjJ01be2TBpwvirjMELoO6Tpy+fU3P3pJI=",
+        "lastModified": 1797552378,
+        "narHash": "sha256-NuKUHI06NgRszu5yS1z6I3tB/PLdm0glgk8n/YsYddw=",
         "owner": "mokrinsky",
         "repo": "nix-modules",
-        "rev": "d35fbac34b67e819e343a5d830af2ffe794a83fd",
+        "rev": "ed111d7817f58787c14ea855737250987225d657",
         "type": "gitlab"
       },
       "original": {

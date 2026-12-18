@@ -9,6 +9,7 @@ help:
 # Run nix flake check (also runs before switch and remote)
 [group('flake')]
 check *args:
+    nix flake update modules
     nix flake check --option allow-import-from-derivation false {{ args }}
 
 # Show flake outputs
@@ -53,17 +54,17 @@ remote host: check
 
 # Only print what switch would do on this Mac
 [group('deploy')]
-dry-run host=local_host:
+dry-run host=local_host: check
     nh darwin switch .#darwinConfigurations.{{ host }} -n
 
 # Only print what remote would do on a NixOS host
 [group('deploy')]
-remote-dry-run host:
+remote-dry-run host: check
     nh os switch --target-host {{ host }}.kolya.it -H {{ host }} -n --diff full --elevation-strategy empty-password --use-substitutes
 
 # Build ISO image based on current flake
 [group('deploy')]
-iso:
+iso: check
     nh os build-image .#iso -H iso
 
 # Run nixos-anywhere to deploy remote host (target defaults to <host>.kolya.it)
