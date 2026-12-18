@@ -20,7 +20,7 @@ in
     package = pkgs.gitMinimal;
     settings = {
       user.name = "Nikolay Mokrinsky";
-      user.email = "me" + "@" + "mokrinsky" + "." + "ru"; # obsfuscate email to prevent webscrapper spam
+      user.email = "me" + "@" + "mokrinsky" + "." + "com"; # obsfuscate email to prevent webscrapper spam
     };
 
     lfs = {
