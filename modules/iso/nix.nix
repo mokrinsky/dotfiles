@@ -4,7 +4,7 @@
 
   nix = {
     # setting nix to be our preferred fork
-    package = pkgs.lixPackageSets.lix_2_95.lix;
+    package = pkgs.lixPackageSets.lix_2_96.lix;
 
     # we can disable channels since we can just use the flake
     channel.enable = false;

@@ -19,7 +19,7 @@ let
 in
 {
   nix = {
-    package = pkgs.lixPackageSets.lix_2_95.lix;
+    package = pkgs.lixPackageSets.lix_2_96.lix;
 
     # set up garbage collection to run <on the time frame specified per system>, and removing packages after 3 days
     gc = {
