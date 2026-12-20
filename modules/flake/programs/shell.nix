@@ -14,7 +14,7 @@ pkgs.mkShellNoCC {
 
   packages = [
     treefmt.config.build.wrapper
-    pkgs.lixPackageSets.lix_2_95.lix
+    pkgs.lixPackageSets.lix_2_96.lix
     pkgs.nh
     pkgs.gitMinimal
     pkgs.just
