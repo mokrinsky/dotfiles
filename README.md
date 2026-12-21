@@ -10,6 +10,14 @@
 
 <br />
 
+## Homelab
+
+<div align="center">
+  <a href="static/homelab.svg"><img alt="homelab diagram" src="static/homelab.svg" width="100%" /></a>
+</div>
+
+Diagram made with [homelab-diagram](https://github.com/Goblinmine/homelab-diagram)
+
 ## Foreword
 
 This is my personal flake I use to configure my macOS laptops as well as a couple of nixOS servers. It's not meant to be reusable and mostly tailored to configure my personal environment and servers. In case you want to use some parts of it - make sure to adapt the modules to your particular case.

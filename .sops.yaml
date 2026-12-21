@@ -6,6 +6,10 @@ keys:
   - &araragi age16q9f9wvwjsq6cfdqu0gtxzdudu9c0w53069tle7l8sjyyck20gksscdln2
 creation_rules:
   # pre-generated SSH host keys for nixos-anywhere (just host-key), readable only by me
+  - path_regex: static/.*.yaml
+    key_groups:
+      - pgp:
+          - *yumigpg
   - path_regex: secrets/bootstrap/.*
     key_groups:
       - pgp:
