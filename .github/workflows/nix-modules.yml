@@ -1,6 +1,7 @@
 name: Build nix-modules
 
 on:
+  workflow_dispatch:
   push:
     branches: [master]
     paths: [flake.lock]
@@ -11,6 +12,8 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
-      - run: gh workflow run build.yml --repo mokrinsky/nix-modules --ref master
+      - run: |
+          gh workflow run build.yml --repo mokrinsky/nix-modules --ref master \
+            -f reason="dotfiles@${GITHUB_SHA::7}: flake.lock update"
         env:
           GH_TOKEN: ${{ secrets.NIX_MODULES_DISPATCH_TOKEN }}
