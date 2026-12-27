@@ -11,4 +11,6 @@ in
   ]
   ++ optional cfg.zsh.enable "/share/zsh"
   ++ optional cfg.fish.enable "/share/fish";
+
+  environment.shellAliases.w = "w -t";
 }

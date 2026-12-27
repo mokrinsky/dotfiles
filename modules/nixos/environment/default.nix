@@ -7,7 +7,7 @@
     ./locale.nix # locale settings
     ./packages.nix # core packages for nixos
     ./paths.nix # paths
-    ./zram.nix # zram optimisation and enabling
+    ./zswap.nix # zswap enabling
     # keep-sorted end
   ];
 }
