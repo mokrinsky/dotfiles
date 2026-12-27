@@ -9,7 +9,6 @@ help:
 # Run nix flake check (also runs before switch and remote)
 [group('flake')]
 check *args:
-    nix flake update modules
     nix flake check --option allow-import-from-derivation false {{ args }}
 
 # Show flake outputs
