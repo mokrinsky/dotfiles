@@ -1,0 +1,16 @@
+name: Build nix-modules
+
+on:
+  push:
+    branches: [master]
+    paths: [flake.lock]
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run build.yml --repo mokrinsky/nix-modules --ref master
+        env:
+          GH_TOKEN: ${{ secrets.NIX_MODULES_DISPATCH_TOKEN }}
