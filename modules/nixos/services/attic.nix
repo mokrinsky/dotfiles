@@ -27,26 +27,8 @@ in
         inherit hostname;
         file = "attic";
         key = "env";
+        restartUnits = [ "atticd.service" ];
       };
-      attic-db-hostname = mkSecret {
-        inherit hostname;
-        file = "attic";
-        key = "db_hostname";
-      };
-      attic-db-password = mkSecret {
-        inherit hostname;
-        file = "attic";
-        key = "db_password";
-      };
-    };
-
-    # password is generated with `openssl rand -hex 32`, so it needs no URL escaping
-    sops.templates."attic.env" = {
-      content = ''
-        ${config.sops.placeholder.attic-env}
-        ATTIC_SERVER_DATABASE_URL=postgresql://attic:${config.sops.placeholder.attic-db-password}@${config.sops.placeholder.attic-db-hostname}:5432/attic
-      '';
-      restartUnits = [ "atticd.service" ];
     };
 
     systemd.services.atticd = mkIf config.garden.services.patroni.enable {
@@ -57,7 +39,7 @@ in
     services = {
       atticd = {
         enable = true;
-        environmentFile = config.sops.templates."attic.env".path;
+        environmentFile = config.sops.secrets.attic-env.path;
 
         settings = {
           listen = "${cfg.host}:${toString cfg.port}";
