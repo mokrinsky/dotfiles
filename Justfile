@@ -160,3 +160,7 @@ _anywhere host target:
 [group('tools')]
 ssh-audit *args:
     nix run nixpkgs#ssh-audit -- {{ args }}
+
+[group('terraform')]
+dns task="plan" *args:
+    nix run .#terraformDns.{{ task }} -- {{ args }}

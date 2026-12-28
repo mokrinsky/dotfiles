@@ -63,7 +63,14 @@
       owner = "pfassina";
       repo = "lazyvim-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.inputs.systems.follows = "systems";
     };
+    terranix = {
+      url = "github:terranix/terranix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.systems.follows = "systems";
+    };
+    systems.url = "github:nix-systems/default";
 
     # NOTE: 4.5.0 is in nixpkgs, so commenting till some useful feature lands in upstream
     # nh = {
