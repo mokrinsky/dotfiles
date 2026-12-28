@@ -63,25 +63,21 @@ in
           "nvme"
           "xhci_pci"
           "ahci"
-          "btrfs"
           "sd_mod"
           "dm_mod"
         ];
 
         availableKernelModules = [
-          "vmd"
           "usbhid"
           "sd_mod"
           "sr_mod"
           "dm_mod"
-          "uas"
-          "usb_storage"
-          "rtsx_usb_sdmmc"
-          "rtsx_pci_sdmmc" # Realtek SD card interface (btw i hate realtek)
           "ata_piix"
+          "virtio_blk"
           "virtio_pci"
           "virtio_scsi"
           "ehci_pci"
+          "uhci_hcd"
         ];
       })
 
@@ -92,6 +88,8 @@ in
           "-T0"
         ];
       })
+
+      { systemd.emergencyAccess = true; }
     ];
   };
 }
