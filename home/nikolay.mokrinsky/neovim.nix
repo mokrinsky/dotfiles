@@ -21,6 +21,7 @@ in
       # vim.loader trusts mtime+size, and every store path has mtime 1 and a
       # same-length hash, so a switch leaves stale bytecode pointing at gone
       # plugin dirs; drop the cache so specs are re-read
+      # TODO: verify upstream fix merge https://github.com/pfassina/lazyvim-nix/pull/129
       activation.clearNeovimLuacCache = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
         run rm -rf "${config.xdg.cacheHome}/nvim/luac"
       '';
@@ -212,39 +213,10 @@ in
               plugin = "fang2hou/blink-copilot";
               dir = "${pkgs.vimPlugins.blink-copilot}";
             }
-            {
-              plugin = "gbprod/yanky.nvim";
-              dir = "${pkgs.vimPlugins.yanky-nvim}";
-            }
-            {
-              plugin = "leoluz/nvim-dap-go";
-              dir = "${pkgs.vimPlugins.nvim-dap-go}";
-            }
-            {
-              plugin = "mfussenegger/nvim-dap-python";
-              dir = "${pkgs.vimPlugins.nvim-dap-python}";
-            }
-            {
-              plugin = "mistweaverco/kulala.nvim";
-              dir = "${pkgs.vimPlugins.kulala-nvim}";
-            }
-            {
-              plugin = "nvim-neotest/nvim-nio";
-              dir = "${pkgs.vimPlugins.nvim-nio}";
-            }
-            {
-              plugin = "rafamadriz/friendly-snippets";
-              dir = "${pkgs.vimPlugins.friendly-snippets}";
-            }
-            {
-              plugin = "theHamsta/nvim-dap-virtual-text";
-              dir = "${pkgs.vimPlugins.nvim-dap-virtual-text}";
-            }
           ];
         };
 
         treesitterParsers = with pkgs.vimPlugins.nvim-treesitter-parsers; [
-          fish
           graphql
           http
         ];
