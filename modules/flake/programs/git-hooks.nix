@@ -36,6 +36,9 @@ inputs.git-hooks.lib.${system}.run {
     statix = mkHook { };
     deadnix = mkHook { };
 
+    # i like conventional commits but i'm too stupid to remember them
+    convco = mkHook { };
+
     # ensure we have nice formatting. treefmt runs every formatter from
     # formatter.nix, so they don't get hooks of their own
     treefmt = mkHook {
