@@ -40,11 +40,11 @@
     },
     "dictionary": {
       "locked": {
-        "lastModified": 1798480226,
-        "narHash": "sha256-mXX/VeqNCw9lNVmGpB5ZX6KHDgXz9F82/kt/3mXLy7c=",
+        "lastModified": 1798493004,
+        "narHash": "sha256-TO2vDHb9rupOY9Q+PNkr5r/cTxN1XxLf5vrMHs7Fwag=",
         "ref": "refs/heads/master",
-        "rev": "c8449305b98069c38c89ea23f3702cfab65f5168",
-        "revCount": 10,
+        "rev": "2bdc5986d95c75b5f49b884ec366ceba8dbe08f5",
+        "revCount": 11,
         "type": "git",
         "url": "ssh://git@gitlab.com/mokrinsky/nix-dictionary.git"
       },

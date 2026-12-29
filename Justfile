@@ -1,5 +1,4 @@
 # remote NixOS hosts, reachable as <host>.kolya.it
-remote_hosts := "hanekawa ru nadeko"
 local_host := `hostname -s`
 
 # Show this help
@@ -64,17 +63,22 @@ remote-dry-run host: check
 # Build ISO image based on current flake
 [group('deploy')]
 iso: check
-    nh os build-image .#iso -H iso
+    nh os build-image .#iso -H iso -o ./result-iso --diff never
+
+# Build the ISO image and upload it to the vSphere datastore
+[group('deploy')]
+iso-upload: iso
+    nix run .#uploadIso -- result-iso/iso/*.iso
 
 # Run nixos-anywhere to deploy remote host (target defaults to <host>.kolya.it)
 [group('deploy')]
 anywhere host target=(host + ".kolya.it"): check (host-key host)
     @{{ just_executable() }} --justfile {{ justfile() }} _anywhere {{ host }} {{ target }}
 
-# Run nixos-anywhere to deploy remote host as root (useful when remote host is booted from livecd)
+# Run nixos-anywhere to deploy remote host as root (useful when remote host is booted from livecd, our ISO needs port=22)
 [group('deploy')]
-anywhere-as-root host target=(host + ".kolya.it"): check (host-key host)
-    @{{ just_executable() }} --justfile {{ justfile() }} _anywhere {{ host }} root@{{ target }}
+anywhere-as-root host target=(host + ".kolya.it") port="": check (host-key host)
+    @{{ just_executable() }} --justfile {{ justfile() }} _anywhere {{ host }} root@{{ target }} {{ port }}
 
 # Pre-generate SSH host key for <host> and re-key its sops secrets to it
 [group('tools')]
@@ -142,7 +146,7 @@ host-key-import host target=(host + ".kolya.it"):
     echo "saved {{ target }} host key to $enc ($age)"
 
 [private]
-_anywhere host target:
+_anywhere host target port="":
     #!/usr/bin/env bash
     set -euo pipefail
     umask 077
@@ -154,7 +158,8 @@ _anywhere host target:
     sops decrypt --input-type yaml --output-type binary secrets/bootstrap/{{ host }}.yaml > "$key"
     ssh-keygen -y -f "$key" > "$key.pub"
     chmod 644 "$key.pub"
-    port=$(nix eval --raw .#nixosConfigurations.{{ host }}.config.garden.services.openssh.port --apply toString)
+    port={{ port }}
+    [ -n "$port" ] || port=$(nix eval --raw .#nixosConfigurations.{{ host }}.config.garden.services.openssh.port --apply toString)
     nix run github:nix-community/nixos-anywhere -- --flake .#{{ host }} --extra-files "$extra" -p "$port" --post-kexec-ssh-port 22 --build-on local {{ target }}
 
 [group('tools')]
@@ -164,3 +169,12 @@ ssh-audit *args:
 [group('terraform')]
 dns task="plan" *args:
     nix run .#terraformDns.{{ task }} -- {{ args }}
+
+# Run terraform for the virtual machine of <host>, every machine has its own state
+[group('terraform')]
+vm host task="plan" *args:
+    nix run .#terraformVm.{{ host }}.{{ task }} -- {{ args }}
+
+# Create or update the virtual machine of <host> and print its IP
+[group('terraform')]
+provision host *args: (vm host "apply" args)

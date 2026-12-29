@@ -20,6 +20,7 @@
     ./programs.nix # programs that we will need to make our NixOS install
     ./security.nix # security stuff; i.e. sudo and run0
     ./space.nix # ways that we save valuable space on the iso
+    ./vmware.nix # guest tools, so vSphere can tell the machine's IP
     # keep-sorted end
   ];
 }
