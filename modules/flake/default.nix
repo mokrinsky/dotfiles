@@ -89,7 +89,11 @@ in
   nixosConfigurations = mkHosts (lib.attrsets.listToAttrs hosts.wrong);
   darwinConfigurations = mkHosts (lib.attrsets.listToAttrs hosts.right);
 
-  apps = forAllSystems (pkgs: {
-    terraformDns = import ./terraform/dns { inherit pkgs self inputs; };
-  });
+  apps = forAllSystems (
+    pkgs:
+    {
+      terraformDns = import ./terraform/dns { inherit pkgs self inputs; };
+    }
+    // import ./terraform/vmware { inherit pkgs self inputs; }
+  );
 }

@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (lib.sources) cleanSource;
+  # inherit (lib.sources) cleanSource;
   inherit (lib.modules) mkImageMediaOverride;
 
   # Get the hostname from our networking name provided in the mkNixosIso builder
@@ -39,13 +39,14 @@ in
     # remove "minimal" from the name
     edition = "";
 
+    # we deploy with nixos-anywhere, so we don't need flake inside
     contents = [
-      {
-        # we also provide our flake such that a user can easily rebuild without needing
-        # to clone the repo, which needlessly slows the install process
-        source = cleanSource self;
-        target = "/flake";
-      }
+      # {
+      #   # we also provide our flake such that a user can easily rebuild without needing
+      #   # to clone the repo, which needlessly slows the install process
+      #   source = cleanSource self;
+      #   target = "/flake";
+      # }
     ];
   };
 }

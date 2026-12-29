@@ -26,10 +26,10 @@ in
   services.userborn.enable = true;
 
   system = {
-    # remove perl; we don't need mutable since its a iso
+    # remove perl; mutable, because we want ssh hostkeys generated
     etc.overlay = {
       enable = true;
-      mutable = false;
+      mutable = true;
     };
 
     # what is this even doing
