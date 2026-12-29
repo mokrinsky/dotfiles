@@ -2,12 +2,12 @@
 {
   garden.services.consul = {
     retryJoin = with inputs.dictionary; [
-      cup.tailscale
+      araragi.tailscale
       nadeko.tailscale
     ];
     retryJoinWan = with inputs.dictionary; [
       homelab_external.ens3
-      cup.ens3
+      araragi.ens3
       nadeko.ens3
     ];
   };
