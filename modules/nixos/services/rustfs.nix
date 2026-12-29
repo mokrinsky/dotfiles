@@ -35,40 +35,20 @@ in
           client_max_body_size 0;
           proxy_buffering off;
           proxy_request_buffering off;
+          proxy_connect_timeout 300;
+          chunked_transfer_encoding off;
         '';
         locations."/" = {
+          proxyPass = "http://127.0.0.1:9001";
+          proxyWebsockets = true;
           extraConfig = ''
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-
             real_ip_header X-Real-IP;
-
-            proxy_connect_timeout 300;
-
-            proxy_http_version 1.1;
-            proxy_set_header Upgrade $http_upgrade;
-            proxy_set_header Connection "upgrade";
-
-            chunked_transfer_encoding off;
-
-            proxy_pass http://127.0.0.1:9001;
           '';
         };
         locations."/api" = {
+          proxyPass = "http://127.0.0.1:9000";
           extraConfig = ''
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-
-            proxy_connect_timeout 300;
-            proxy_http_version 1.1;
             proxy_set_header Connection "";
-            chunked_transfer_encoding off;
-
-            proxy_pass http://127.0.0.1:9000;
           '';
         };
       };

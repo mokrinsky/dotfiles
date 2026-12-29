@@ -62,6 +62,9 @@ in
                   vhost_traffic_status_filter_by_set_key $status $server_name;
                   access_log /var/log/nginx/${name}.access.log;
                   error_log /var/log/nginx/${name}.error.log warn;
+                  add_header 'Referrer-Policy' 'origin-when-cross-origin';
+                  add_header X-Frame-Options "SAMEORIGIN" always;
+                  add_header X-Content-Type-Options nosniff;
                 '';
               }
               (lib.mkIf config.cloudflare {
@@ -83,6 +86,11 @@ in
               (lib.mkIf (config.sslClientCertificate != null) {
                 extraConfig = ''
                   ssl_client_certificate ${config.sslClientCertificate};
+                '';
+              })
+              (lib.mkIf (config.quic && config.forceSSL && !config.cloudflare) {
+                extraConfig = ''
+                  add_header Alt-Svc 'h3=":443"; ma=86400' always;
                 '';
               })
             ];
@@ -178,9 +186,6 @@ in
 
         commonHttpConfig = ''
           vhost_traffic_status_zone;
-          add_header 'Referrer-Policy' 'origin-when-cross-origin';
-          add_header X-Frame-Options "SAMEORIGIN" always;
-          add_header X-Content-Type-Options nosniff;
         '';
 
         recommendedTlsSettings = true;
@@ -189,8 +194,7 @@ in
         recommendedGzipSettings = true;
         recommendedProxySettings = true;
 
-        sslCiphers = "EECDH+aRSA+AESGCM:EDH+aRSA:EECDH+aRSA:+AES256:+AES128:+SHA1:!CAMELLIA:!SEED:!3DES:!DES:!RC4:!eNULL";
-        sslProtocols = "TLSv1.3 TLSv1.2";
+        sslProtocols = "TLSv1.3";
 
         defaultListen = mkIf sniEnabled (
           map (addr: {
@@ -253,6 +257,15 @@ in
                 vhost_traffic_status_display_format html;
             }
           '';
+        };
+
+        virtualHosts."_" = mkIf (!sniEnabled) {
+          default = true;
+          reuseport = true;
+          rejectSSL = true;
+          forceSSL = false;
+          enableACME = false;
+          extraConfig = lib.mkForce "";
         };
       };
     })
