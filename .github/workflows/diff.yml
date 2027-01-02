@@ -141,7 +141,7 @@ jobs:
             echo
             echo "Paired comparison across $(jq 'length' hosts.json) host(s). Metrics with identical values across all hosts are listed under _Unchanged_; the rest get a paired t-test (p-value, t-stat)."
             echo
-            nix run --inputs-from . modules#cmp-stats -- --explain stats-before stats-after
+            nix run --no-write-lock-file --inputs-from . modules#cmp-stats -- --explain stats-before stats-after
           } > stats-table.md
 
       - name: Post comment
